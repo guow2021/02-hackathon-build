@@ -2,6 +2,7 @@
 """Code scanner CLI — walks a codebase and extracts quality metrics."""
 
 import argparse
+import hashlib
 import os
 import platform
 import subprocess
@@ -25,10 +26,11 @@ RESULTS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'scan_res
 
 
 def make_output_dir(target_path: str) -> str:
-    timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
-    dirname = os.path.basename(os.path.abspath(target_path).rstrip('/\\')) or 'scan'
-    slug = ''.join(c if c.isalnum() or c in '-_' else '_' for c in dirname)
-    out_dir = os.path.join(RESULTS_DIR, f'{timestamp}_{slug}')
+    abs_path = os.path.abspath(target_path)
+    dirname = os.path.basename(abs_path.rstrip('/\\')) or 'scan'
+    slug = ''.join(c if c.isalnum() or c in '-' else '_' for c in dirname).strip('_')
+    short_hash = hashlib.sha1(abs_path.encode()).hexdigest()[:7]
+    out_dir = os.path.join(RESULTS_DIR, f'{slug}_{short_hash}')
     os.makedirs(out_dir, exist_ok=True)
     return out_dir
 
