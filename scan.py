@@ -19,8 +19,8 @@ from scanner.core.smells import analyze_smells
 from scanner.core.security import scan_security
 from scanner.core.duplicates import find_duplicates
 from scanner.core.quality import calculate_quality_score
-from scanner.reports.json_report import generate_json
-from scanner.reports.html_report import generate_html
+from scanner.reports.report_json import generate_json
+from scanner.reports.report_html import generate_html
 
 RESULTS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'scan_results')
 
